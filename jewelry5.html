@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Custom Keychain</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html" class="active">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="jewelry-grid">
+    <div class="jewelry-item">
+      <img id="productImage" src="jewelry5a.png" alt="Custom Keychain" />
+      <h3>Custom Keychain</h3>
+      <p>Choose your material, personalize it, and add a charm for a cozy, meaningful keepsake.</p>
+
+      <label for="keychainType">Choose keychain type:</label>
+      <select id="keychainType">
+        <option value="wooden" selected>Wooden</option>
+        <option value="leather">Leather</option>
+        <option value="steel">Stainless Steel</option>
+      </select>
+
+      <div id="leatherColorSection" style="display: none;">
+        <label for="leatherColor">Choose leather color:</label>
+        <select id="leatherColor">
+          <option value="red">Red</option>
+          <option value="orange">Orange</option>
+          <option value="brown">Brown</option>
+          <option value="black">Black</option>
+          <option value="white">White</option>
+        </select>
+      </div>
+
+      <div id="steelShapeSection" style="display: none;">
+        <label for="steelShape">Choose shape:</label>
+        <select id="steelShape">
+          <option value="circular">Circular</option>
+          <option value="rectangle">Thin Rectangle</option>
+        </select>
+      </div>
+
+      <label for="customText">Your message:</label>
+      <input type="text" id="customText" placeholder="Enter your custom text" />
+
+      <label for="customImage">Upload your design:</label>
+      <input type="file" id="customImage" accept="image/*" />
+
+      <label>
+        <input type="checkbox" id="addCharmCheckbox" />
+        Add an extra charm (+$2)
+      </label>
+
+      <div id="charmOptions" style="display: none;">
+        <label for="charmType">Choose a charm theme:</label>
+        <select id="charmType">
+          <option value="animal">Animal</option>
+          <option value="heart">Heart</option>
+          <option value="star">Star</option>
+          <option value="angel">Angel</option>
+          <option value="skull">Skull</option>
+          <option value="pet">Pet Related</option>
+          <option value="sea">Sea</option>
+          <option value="insect">Insect</option>
+          <option value="outdoor">Outdoor</option>
+          <option value="random">Random</option>
+        </select>
+      </div>
+
+      <p class="price" id="priceDisplay">$35</p>
+      <button class="add-to-cart" data-product="customkeychain">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const addToCartBtn = document.querySelector(".add-to-cart");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const productImage = document.getElementById("productImage");
+    const keychainType = document.getElementById("keychainType");
+    const leatherColorSection = document.getElementById("leatherColorSection");
+    const leatherColor = document.getElementById("leatherColor");
+    const steelShapeSection = document.getElementById("steelShapeSection");
+    const steelShape = document.getElementById("steelShape");
+    const customTextInput = document.getElementById("customText");
+    const customImageInput = document.getElementById("customImage");
+    const addCharmCheckbox = document.getElementById("addCharmCheckbox");
+    const charmOptions = document.getElementById("charmOptions");
+    const charmType = document.getElementById("charmType");
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // 🖼️ Keychain type switching
+    function updateKeychainOptions() {
+      const type = keychainType.value;
+
+      leatherColorSection.style.display = type === "leather" ? "block" : "none";
+      steelShapeSection.style.display = type === "steel" ? "block" : "none";
+
+      if (type === "wooden") {
+        productImage.src = "jewelry5a.png";
+      } else if (type === "leather") {
+        productImage.src = "jewelry5b.png";
+      } else if (type === "steel") {
+        productImage.src = "jewelry5.png";
+      }
+
+      updatePrice();
+    }
+
+    keychainType.addEventListener("change", updateKeychainOptions);
+
+    // 💰 Price update
+    function updatePrice() {
+      let basePrice = 35.00;
+      if (addCharmCheckbox.checked) {
+        basePrice += 2;
+      }
+      priceDisplay.textContent = `$${basePrice.toFixed(2)}`;
+    }
+
+    addCharmCheckbox.addEventListener("change", () => {
+      charmOptions.style.display = addCharmCheckbox.checked ? "block" : "none";
+      updatePrice();
+    });
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.keychainType === item.keychainType &&
+        c.leatherColor === item.leatherColor &&
+        c.steelShape === item.steelShape &&
+        c.customText === item.customText &&
+        c.customImage === item.customImage &&
+        c.charmType === item.charmType
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🛒 Add to cart click
+    addToCartBtn.addEventListener("click", () => {
+      const product = addToCartBtn.dataset.product;
+      const keychain = keychainType.value;
+      const color = keychain === "leather" ? leatherColor.value : "";
+      const shape = keychain === "steel" ? steelShape.value : "";
+      const customText = customTextInput?.value?.trim() || "";
+      const customImage = customImageInput?.files?.[0]?.name || "";
+      const charm = addCharmCheckbox.checked ? charmType.value : "";
+      const price = parseFloat(priceDisplay.textContent.replace("$", ""));
+      const image = productImage?.getAttribute("src") || "";
+
+      if (!customText && !customImage) {
+        alert("Please enter a message or upload a design for your keychain.");
+        return;
+      }
+
+      const name = `Custom Keychain – ${keychain}` +
+        (color ? ` – ${color}` : "") +
+        (shape ? ` – ${shape}` : "") +
+        (customText ? ` – "${customText}"` : "") +
+        (customImage ? ` – Image: ${customImage}` : "") +
+        (charm ? ` – Charm: ${charm}` : "");
+
+      addToCart({
+        name,
+        product,
+        price,
+        image,
+        category: "jewelry",
+        keychainType: keychain,
+        leatherColor: color,
+        steelShape: shape,
+        customText,
+        customImage,
+        charmType: charm
+      });
+    });
+
+    updateCartCount();
+    updateKeychainOptions();
+    updatePrice();
+  });
+</script>
+</body>
+</html>

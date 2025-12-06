@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Occasion</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="occasion.html" class="active">Occasion</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+
+      
+                  <!-- 🔍 Search Bar -->
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+    </nav>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="occasion">
+      <h2>Shop by Occasion</h2>
+      <p>Find the perfect gift for every celebration — from weddings to holidays and everything in between.</p>
+
+<div class="occasion-grid">
+  <a href="occasion1.html" class="occasion-item">
+    <img src="occasion1.jpg" alt="Wedding" />
+    <p>Wedding</p>
+  </a>
+  <a href="occasion2.html" class="occasion-item">
+    <img src="occasion2.jpg" alt="Birthday" />
+    <p>Birthday</p>
+  </a>
+  <a href="seasonal.html" class="occasion-item">
+    <img src="occasion3.jpg" alt="Seasonal" />
+    <p>Seasonal</p>
+  </a>
+  <a href="occasion4.html" class="occasion-item">
+    <img src="occasion4.jpg" alt="Occasion 4" />
+    <p>Occasion 4</p>
+  </a>
+</div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Crafted by Bug logo" />
+    </div>
+    <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+  <!-- 🧮 Update Cart Count -->
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+  </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Handmade Pet Bed</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html" class="active">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="pet-grid">
+      <div class="pet-item">
+        <!-- Inner bordered card -->
+        <div class="pet-card-inner">
+          <h2>Handmade Pet Bed</h2>
+          <img id="productImage" src="pets1.png" alt="Handmade Pet Bed" />
+          <p>Soft, durable, and handcrafted for your pet’s comfort.</p>
+        </div>
+
+        <!-- Options outside the bordered card -->
+        <div id="sideOptions">
+          <h4>Side 1</h4>
+          <label><input type="radio" name="side1Style" value="solid" checked> Solid</label>
+          <label><input type="radio" name="side1Style" value="pattern"> Pattern</label>
+          <select id="side1Color">
+            <option value="blue">Blue</option>
+            <option value="pink">Pink</option>
+            <option value="green">Green</option>
+          </select>
+
+          <h4>Side 2</h4>
+          <label><input type="radio" name="side2Style" value="solid" checked> Solid</label>
+          <label><input type="radio" name="side2Style" value="pattern"> Pattern</label>
+          <select id="side2Color">
+            <option value="blue">Blue</option>
+            <option value="pink">Pink</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+
+        <p class="price" id="priceDisplay">$38.00</p>
+        <button class="add-to-cart" data-product="petbed">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Crafted by Bug logo" />
+    </div>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+      </a>
+      <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+      </a>
+    </div>
+
+    <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cartCount = document.getElementById("cart-count");
+      const addToCartBtn = document.querySelector(".add-to-cart");
+      const productImage = document.getElementById("productImage");
+      const priceDisplay = document.getElementById("priceDisplay");
+
+      const side1Color = document.getElementById("side1Color");
+      const side2Color = document.getElementById("side2Color");
+
+      // 🛒 Update cart count
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+
+      function updatePriceDisplay() {
+        const basePrice = 38.00;
+        const side1Style = document.querySelector('input[name="side1Style"]:checked')?.value || "solid";
+        const side2Style = document.querySelector('input[name="side2Style"]:checked')?.value || "solid";
+
+        let adjustedPrice = basePrice;
+        if (side1Style === "pattern" && side2Style === "pattern") {
+          adjustedPrice += 8;
+        }
+
+        priceDisplay.textContent = `$${adjustedPrice.toFixed(2)}`;
+      }
+
+      // 🎉 Toast notification
+      function showToast(message) {
+        const toast = document.createElement("div");
+        toast.className = "cart-toast";
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      // ➕ Add to cart
+      function addToCart(item) {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const existing = cart.find(c =>
+          c.name === item.name &&
+          c.side1Style === item.side1Style &&
+          c.side2Style === item.side2Style
+        );
+        if (existing) {
+          existing.quantity = (existing.quantity || 1) + 1;
+        } else {
+          cart.push({ ...item, quantity: 1 });
+        }
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        showToast(`${item.name} added to cart!`);
+      }
+
+      // 🐾 Add to Cart click
+      addToCartBtn.addEventListener("click", () => {
+        const product = addToCartBtn.dataset.product;
+        const basePrice = 38.00;
+        const image = productImage?.getAttribute("src") || "";
+
+        const side1Style = document.querySelector('input[name="side1Style"]:checked')?.value || "solid";
+        const side2Style = document.querySelector('input[name="side2Style"]:checked')?.value || "solid";
+        const side1ColorValue = side1Color?.value || "";
+        const side2ColorValue = side2Color?.value || "";
+
+        let adjustedPrice = basePrice;
+        if (side1Style === "pattern" && side2Style === "pattern") {
+          adjustedPrice += 8;
+        }
+
+        const name = `Handmade Pet Bed | Side 1: ${side1Style} ${side1ColorValue} | Side 2: ${side2Style} ${side2ColorValue}`;
+
+        addToCart({
+          name,
+          product,
+          price: adjustedPrice,
+          image,
+          category: "pets",
+          side1Style,
+          side2Style,
+          side1Color: side1ColorValue,
+          side2Color: side2ColorValue
+        });
+      });
+
+      document.querySelectorAll('input[name="side1Style"], input[name="side2Style"]').forEach(radio => {
+        radio.addEventListener("change", updatePriceDisplay);
+      });
+
+      updateCartCount();
+      updatePriceDisplay();
+    });
+  </script>
+</body>
+</html>

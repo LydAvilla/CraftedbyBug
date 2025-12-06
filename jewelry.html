@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Jewelry</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html" class="active">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+      <!--
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+      -->
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section id="jewelry">
+    <h2>Jewelry</h2>
+    <p>Delicate, bold, and beautifully personal — explore handcrafted pieces that sparkle with meaning.</p>
+
+    <div id="searchResults"></div>
+
+    <!-- ✅ Single unified grid -->
+    <div class="jewelry-grid">
+
+      <!-- Original items -->
+      <div class="jewelry-item">
+        <a href="jewelry1.html">
+          <img src="jewelry1.png" alt="Paw Print Necklace" />
+          <h3>Paw Print Necklace</h3>
+        </a>
+        <p>$30.00</p>
+      </div>
+
+      <div class="jewelry-item">
+        <a href="jewelry2.html">
+          <img src="jewelry2.png" alt="Thumbprint Necklace" />
+          <h3>Thumbprint Necklace</h3>
+        </a>
+        <p>$38.00</p>
+      </div>
+
+      <div class="jewelry-item">
+        <a href="jewelry3.html">
+          <img src="jewelry3.png" alt="Initial Necklace" />
+          <h3>Initial Necklace</h3>
+        </a>
+        <p>$26.00</p>
+      </div>
+
+      <!-- ✨ New items -->
+      <div class="jewelry-item">
+        <a href="jewelry7.html">
+          <img src="jewelry7.png" alt="Name Necklace" />
+          <h3>Name Necklace</h3>
+        </a>
+        <p>$33.00</p>
+      </div>
+
+      <div class="jewelry-item">
+        <a href="jewelry8.html">
+          <img src="jewelry8.png" alt="Bracelet" />
+          <h3>Bracelet</h3>
+        </a>
+        <p>$15.00</p>
+      </div>
+
+      <div class="jewelry-item">
+        <a href="jewelry9.html">
+          <img src="jewelry9.png" alt="Necklace and Bracelet Set" />
+          <h3>Necklace and Bracelet Set</h3>
+        </a>
+        <p>$45.00</p>
+      </div>
+
+      <!-- Remaining items -->
+      <div class="jewelry-item">
+        <a href="jewelry4.html">
+          <img src="jewelry4.png" alt="Custom Oval Charm" />
+          <h3>Custom Necklace</h3>
+        </a>
+        <p>$30.00</p>
+      </div>
+
+      <div class="jewelry-item">
+        <a href="jewelry5.html">
+          <img src="jewelry5.png" alt="Custom Keychain" />
+          <h3>Custom Keychain</h3>
+        </a>
+        <p>$35.00</p>
+      </div>
+
+      <div class="jewelry-item">
+        <a href="jewelry6.html">
+          <img src="jewelry6.png" alt="Charm Add-On" />
+          <h3>Charm</h3>
+        </a>
+        <p>$3.00</p>
+      </div>
+
+    </div> <!-- end unified grid -->
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.details === item.details
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    updateCartCount();
+
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const productId = button.dataset.product;
+        const itemCard = button.closest(".jewelry-item");
+        const name = itemCard.querySelector("h3")?.textContent?.trim() || productId;
+        const priceText = itemCard.querySelector("p")?.textContent?.replace("$", "") || "0";
+        const price = parseFloat(priceText);
+        const image = itemCard.querySelector("img")?.getAttribute("src") || "";
+
+        let details = "";
+
+        if (productId === "initialnecklace") {
+          const initial = document.getElementById("initialSelect")?.value;
+          details = `Initial: ${initial}`;
+        }
+
+        if (productId === "ovalcharm") {
+          const metal = document.getElementById("metalSelect")?.value;
+          const text = document.getElementById("charmText")?.value.trim();
+          if (!metal && !text) {
+            alert("Please select a metal and enter custom text for your charm.");
+            return;
+          }
+          details = `Metal: ${metal}${text ? ` | Text: "${text}"` : ""}`;
+        }
+
+        addToCart({
+          name,
+          product: productId,
+          price,
+          image,
+          category: "jewelry",
+          details
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section id="home">
+      <h2>Welcome to Crafted by Bug!</h2>
+      <p>Explore personalized gifts for every occasion.</p>
+
+      <div class="featured-image">
+        <img src="index.png" alt="Featured Cozy Product" />
+      </div>
+
+      <!-- 🎁 Loyalty Program
+      <div class="loyalty-signup">
+        <h3>Earn Points with Every Purchase!</h3>
+        <p>Enter your email to start collecting stamps and unlock exclusive discounts.</p>
+      </div>
+
+      <div id="loyalty-entry">
+        <h3>Welcome Back or Join Us!</h3>
+        <form id="emailCheckForm">
+          <input type="email" id="checkEmail" placeholder="Enter your email" required />
+          <button type="submit">Continue</button>
+        </form>
+
+        <div id="signupForm" style="display:none;">
+          <h4>New here? Sign up to earn points!</h4>
+          <input type="text" id="firstName" placeholder="First Name" required />
+          <input type="text" id="lastName" placeholder="Last Name" required />
+          <button id="signupButton">Sign Up</button>
+        </div>
+
+        <div id="loyaltyMessage" style="margin-top: 1rem;"></div>
+        <div id="stampContainer" class="stamp-view" style="display:none;"></div>
+      </div> -->
+    </section>
+  </main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+
+<!-- 🧮 Update Cart Count from localStorage (Synced with bookish1 logic) -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    try {
+      updateCartCount();
+    } catch (err) {
+      console.warn("🛒 Cart data corrupted or missing:", err);
+      localStorage.removeItem("cart");
+      if (cartCount) cartCount.textContent = "0";
+    }
+  });
+</script>
+
+  <!-- 💌 Loyalty Program Logic
+<script>
+  const BACKEND_URL = "http://localhost:3000";
+  const loyaltyMessage = document.getElementById("loyaltyMessage");
+  const signupForm = document.getElementById("signupForm");
+  const stampContainer = document.getElementById("stampContainer");
+
+  // 🔍 Check if user already exists
+  document.getElementById("emailCheckForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("checkEmail").value.trim();
+    if (!email) return;
+
+    loyaltyMessage.textContent = "Checking loyalty status…";
+
+    try {
+      const res = await fetch(`${BACKEND_URL}/api/check-loyalty`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+
+      const data = await res.json();
+      console.log("Loyalty check response:", data);
+
+      if (data.exists) {
+        // ✅ Already registered → redirect to welcome-back
+        localStorage.setItem("firstName", data.firstName);
+        localStorage.setItem("loyaltyEmail", email);
+        console.log("✅ Redirecting to welcome-back.html");
+        window.location.href = "welcome-back.html";
+      } else {
+        // ✅ New user → redirect to welcome-new
+        localStorage.setItem("loyaltyEmail", email);
+        console.log("✅ Redirecting to welcome-new.html");
+        window.location.href = "welcome-new.html";
+      }
+    } catch (err) {
+      console.error("Loyalty check failed:", err);
+      loyaltyMessage.textContent = "Something went wrong. Please try again.";
+    }
+  });
+</script> -->
+</body>
+</html>

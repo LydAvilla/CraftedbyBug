@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Quicksand:wght@400;600&display=swap" />
+  <script src="script.js" defer></script>
+
+  <meta http-equiv="Content-Security-Policy"
+        content="
+          default-src 'self';
+          script-src 'self' 'unsafe-inline' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com https://fonts.googleapis.com https://api-bdc.io;
+          style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.paypal.com https://*.paypalobjects.com;
+          style-src-elem 'self' https://fonts.googleapis.com https://fonts.gstatic.com;
+          font-src 'self' https://fonts.gstatic.com;
+          frame-src https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com;
+          connect-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com https://api-bdc.io;
+          img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com;
+        ">
+
+  <script
+    src="https://www.paypal.com/sdk/js?client-id=BAAHtidZxpvEmeTevZzFS7lxLmHFlcsgBaY-pOZ9GZzPtxC9Vg2mhEZ_hmuj46pk3O8LybRr-1mc7oUeKE&components=buttons&enable-funding=paypal,venmo,applepay,paylater,card"
+    data-sdk-integration-source="button-factory">
+  </script>
+
+  <script src="script.js" defer></script>
+
+  <style>
+    #cart label,
+    #cart input,
+    #cart select,
+    #cart button {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 0.5rem auto;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    #cart input,
+    #cart select {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    .paypal-wrapper {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section id="cart">
+    <h2>Your Cart</h2>
+    <ul id="cart-items" class="cart-list"></ul>
+
+    <!-- 🧾 Subtotal -->
+    <p id="subtotalRow"><strong>Subtotal:</strong> $<span id="subtotal">0.00</span></p>
+
+    <!-- 🎟️ Promo Code -->
+    <label for="promoCode">Promo Code:</label>
+    <input type="text" id="promoCode" placeholder="Enter code" />
+    <button id="applyPromo">Apply</button>
+    <p id="promoMessage"></p>
+
+    <!-- 🧾 Subtotal after discount (only shown if promo applied) -->
+    <p id="discountRow" style="display:none;">
+      <strong>Subtotal (after discount):</strong> $<span id="discountedSubtotal">0.00</span>
+    </p>
+
+    <!-- 💰 Sales Tax -->
+    <p><strong>Sales Tax (7%):</strong> $<span id="tax">0.00</span></p>
+
+    <!-- 🧾 Subtotal before shipping -->
+    <p><strong>Subtotal (before shipping):</strong> $<span id="beforeShipping">0.00</span></p>
+
+    <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+      Proceed to Shipping/Checkout
+    </button>
+  </section>
+</main>
+
+
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartList = document.getElementById("cart-items");
+    const subtotalDisplay = document.getElementById("subtotal");
+    const discountedSubtotalDisplay = document.getElementById("discountedSubtotal");
+    const taxDisplay = document.getElementById("tax");
+    const beforeShippingDisplay = document.getElementById("beforeShipping");
+    const cartCount = document.getElementById("cart-count");
+    const promoInput = document.getElementById("promoCode");
+    const promoButton = document.getElementById("applyPromo");
+    const promoMessage = document.getElementById("promoMessage");
+    const subtotalRow = document.getElementById("subtotalRow");
+    const discountRow = document.getElementById("discountRow");
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let promoDiscount = 0; // ✅ Start with no discount
+
+    // ✅ Clear any leftover discount when page loads
+    localStorage.removeItem("promoDiscount");
+
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    function applyPromo(code) {
+      // ✅ Only BUGLOVE10 and LOYALTY15 are valid now
+      const validCodes = {
+        "BUG10": 0.10,
+        "LOYALTY15": 0.15
+      };
+      const discount = validCodes[String(code).trim().toUpperCase()] || 0;
+
+      if (discount > 0) {
+        promoDiscount = discount;
+        localStorage.setItem("promoDiscount", promoDiscount);
+        promoMessage.textContent = `Promo applied: ${Math.round(promoDiscount * 100)}% off`;
+      } else {
+        promoDiscount = 0;
+        localStorage.removeItem("promoDiscount");
+        // ✅ Explicit reset so BUG10 never shows “applied”
+        promoMessage.textContent = "Invalid code";
+      }
+      updateCartDisplay();
+    }
+
+    function updateCartDisplay() {
+      cart = JSON.parse(localStorage.getItem("cart")) || [];
+      // ✅ Always refresh promoDiscount from localStorage so math matches message
+      promoDiscount = parseFloat(localStorage.getItem("promoDiscount")) || 0;
+
+      cartList.innerHTML = "";
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        cartList.innerHTML = "<li class='cart-empty'>Your cart is empty.</li>";
+        [subtotalDisplay, discountedSubtotalDisplay, taxDisplay, beforeShippingDisplay].forEach(el => el.textContent = "0.00");
+        discountRow.style.display = "none";
+        localStorage.setItem("beforeShipping", "0.00"); // ✅ Ensure checkout sees 0
+        return;
+      }
+
+      cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.className = "cart-item";
+        const price = typeof item.price === "string"
+          ? parseFloat(item.price.replace(/[^\d.]/g, ""))
+          : Number(item.price);
+        const quantity = parseInt(item.quantity, 10) || 1;
+        subtotal += price * quantity;
+
+        li.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <img src="${item.image || 'placeholder.jpg'}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 6px;">
+              <div>
+                <strong>${item.name}</strong><br>
+                $${price.toFixed(2)}
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              ${quantity > 1 ? `<button class="decrease" data-index="${index}">−</button>` : ""}
+              <span class="quantity">${quantity}</span>
+              <button class="increase" data-index="${index}">+</button>
+              <button class="trash-icon" data-index="${index}">🗑️</button>
+            </div>
+          </div>
+        `;
+        cartList.appendChild(li);
+      });
+
+      // ✅ Apply discount only if promoDiscount > 0
+      const discountedSubtotal = promoDiscount > 0 ? subtotal * (1 - promoDiscount) : subtotal;
+      const tax = discountedSubtotal * 0.07;
+      const beforeShipping = discountedSubtotal + tax;
+
+      subtotalDisplay.textContent = subtotal.toFixed(2);
+      discountedSubtotalDisplay.textContent = discountedSubtotal.toFixed(2);
+      taxDisplay.textContent = tax.toFixed(2);
+      beforeShippingDisplay.textContent = beforeShipping.toFixed(2);
+
+      // ✅ Save subtotal before shipping for checkout page
+      localStorage.setItem("beforeShipping", beforeShipping.toFixed(2));
+
+      // Toggle display of discount row
+      if (promoDiscount > 0) {
+        discountRow.style.display = "block";
+        subtotalRow.querySelector("strong").textContent = "Original Subtotal:";
+      } else {
+        discountRow.style.display = "none";
+        subtotalRow.querySelector("strong").textContent = "Subtotal:";
+      }
+
+      attachCartListeners();
+    }
+
+    function attachCartListeners() {
+      cartList.querySelectorAll(".increase").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const index = parseInt(btn.dataset.index, 10);
+          cart[index].quantity = (parseInt(cart[index].quantity, 10) || 1) + 1;
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartDisplay();
+          updateCartCount();
+        });
+      });
+
+      cartList.querySelectorAll(".decrease").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const index = parseInt(btn.dataset.index, 10);
+          const current = parseInt(cart[index].quantity, 10) || 1;
+          if (current > 1) {
+            cart[index].quantity = current - 1;
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartDisplay();
+            updateCartCount();
+          }
+        });
+      });
+
+      cartList.querySelectorAll(".trash-icon").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const index = parseInt(btn.dataset.index, 10);
+          cart.splice(index, 1);
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartDisplay();
+          updateCartCount();
+        });
+      });
+    }
+
+    // 🔄 Events
+    if (promoButton) {
+      promoButton.addEventListener("click", () => {
+        applyPromo(promoInput.value.trim());
+      });
+    }
+
+    // 🔧 Init
+    updateCartCount();
+    updateCartDisplay();
+  });
+</script>
+</body>
+</html>

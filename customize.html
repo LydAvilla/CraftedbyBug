@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customize Your Order – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html" class="active">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="customize">
+      <h2>Customize Your Order</h2>
+      <p>Looking for something one-of-a-kind or planning a bundle for your book club, bridal party, or cozy crew? Whether it’s a single special gift or a bulk order with heart, I’d love to bring your vision to life. Share all the dreamy details — the more, the better!</p>
+
+      <form action="customize-handler.php" method="POST" class="contact-form" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Your Name" required maxlength="100" />
+        <input type="email" name="email" placeholder="Your Email" required maxlength="100" />
+
+        <!--<select name="product" required>
+          <option value="">Select a Product</option>
+          <option value="Bookish Bundle">Bookish Bundle</option>
+          <option value="Cozy Winter Set">Cozy Winter Set</option>
+          <option value="Custom Jewelry">Custom Jewelry</option>
+          <option value="Home Decor Piece">Home Decor Piece</option>
+          <option value="Pet Accessory">Pet Accessory</option>
+          <option value="Clothing Item">Clothing Item</option>
+          <option value="Seasonal Bundle">Seasonal Bundle</option>
+          <option value="Other">Other</option>
+        </select>-->
+
+        <textarea name="details" placeholder="Describe your custom request..." rows="6" required maxlength="1000"></textarea>
+
+        <label for="customImage">Upload a reference image (optional):</label>
+        <input type="file" name="customImage" id="customImage" accept="image/*" />
+
+        <input type="hidden" name="formType" value="customOrder" />
+        <input type="text" name="honeypot" style="display:none;" tabindex="-1" autocomplete="off" />
+        <button type="submit">Send Request</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cartCount = document.getElementById("cart-count");
+      let cart = [];
+
+      try {
+        const stored = JSON.parse(localStorage.getItem("cart"));
+        if (Array.isArray(stored)) {
+          cart = stored.filter(item =>
+            item &&
+            typeof item.name === "string" &&
+            typeof item.price === "number" &&
+            typeof item.quantity === "number"
+          );
+        }
+      } catch {
+        localStorage.removeItem("cart");
+      }
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    });
+  </script>
+</body>
+</html>

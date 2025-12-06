@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snowbound & Storybound – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .preview-container {
+      position: relative;
+      display: inline-block;
+    }
+    #previewImage {
+      width: 300px;
+      height: auto;
+    }
+    #customText {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      color: #4b2e2e;
+      pointer-events: none;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html" class="active">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+
+      
+                  <!-- 🔍 Search Bar -->
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-page">
+      <h2>Snowbound & Storybound Box</h2>
+
+      <div class="preview-container">
+        <img id="previewImage" src="snowbound-whimsy.jpg" alt="Snowbound Preview" />
+        <div id="customText" class="hidden">Your Tag Here</div>
+      </div>
+
+      <p>Choose your winter theme, sock style, and add a personalized tag or gift wrap for extra coziness.</p>
+
+      <form id="snowForm">
+        <label for="themeSelect">Winter theme:</label>
+        <select id="themeSelect">
+          <option value="whimsy">Winter Whimsy</option>
+          <option value="cabin">Cabin Classic</option>
+          <option value="frosted">Frosted Fantasy</option>
+        </select>
+
+        <br /><br />
+
+        <label for="sockStyle">Sock style:</label>
+        <select id="sockStyle">
+          <option value="knit">Knit</option>
+          <option value="fuzzy">Fuzzy</option>
+          <option value="thermal">Thermal</option>
+        </select>
+
+        <br /><br />
+
+        <label>
+          <input type="checkbox" id="giftWrap" />
+          Add gift wrap (+$2.00)
+        </label>
+
+        <br /><br />
+
+        <label>
+          <input type="checkbox" id="customToggle" />
+          Add custom tag (+$2.00)
+        </label>
+
+        <div id="textOptions" class="hidden">
+          <input type="text" id="textInput" placeholder="e.g. Lydia’s Cozy Box" maxlength="40" />
+          <select id="fontSelect">
+            <option value="Georgia">Georgia</option>
+            <option value="Cursive">Cursive</option>
+            <option value="Sans-serif">Sans-serif</option>
+          </select>
+          <select id="colorSelect">
+            <option value="#4b2e2e">Burgundy</option>
+            <option value="#6b8e23">Sage</option>
+            <option value="#1e3a5f">Navy</option>
+          </select>
+        </div>
+
+        <p id="priceDisplay">Price: $28.00</p>
+        <button type="submit">Add to Cart</button>
+      </form>
+    </section>
+  </main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const basePrice = 28.00;
+    const wrapPrice = 2.00;
+    const customPrice = 2.00;
+
+    const themeSelect = document.getElementById("themeSelect");
+    const sockStyle = document.getElementById("sockStyle");
+    const giftWrap = document.getElementById("giftWrap");
+    const customToggle = document.getElementById("customToggle");
+    const textOptions = document.getElementById("textOptions");
+    const textInput = document.getElementById("textInput");
+    const fontSelect = document.getElementById("fontSelect");
+    const colorSelect = document.getElementById("colorSelect");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const previewImage = document.getElementById("previewImage");
+    const customText = document.getElementById("customText");
+    const cartCount = document.getElementById("cart-count");
+    const snowForm = document.getElementById("snowForm");
+
+    function updatePreview() {
+      previewImage.src = `snowbound-${themeSelect.value}.jpg`;
+    }
+
+    function updateText() {
+      customText.textContent = textInput.value;
+      customText.style.fontFamily = fontSelect.value;
+      customText.style.color = colorSelect.value;
+    }
+
+    function updatePrice() {
+      let total = basePrice;
+      if (giftWrap.checked) total += wrapPrice;
+      if (customToggle.checked) total += customPrice;
+      priceDisplay.textContent = `Price: $${total.toFixed(2)}`;
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c => c.name === item.name);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    themeSelect.addEventListener("change", updatePreview);
+    giftWrap.addEventListener("change", updatePrice);
+    customToggle.addEventListener("change", () => {
+      const enabled = customToggle.checked;
+      textOptions.classList.toggle("hidden", !enabled);
+      customText.classList.toggle("hidden", !enabled);
+      updatePrice();
+    });
+
+    textInput.addEventListener("input", updateText);
+    fontSelect.addEventListener("change", updateText);
+    colorSelect.addEventListener("change", updateText);
+
+    updatePreview();
+    updatePrice();
+    updateCartCount();
+
+    snowForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let total = basePrice;
+      let name = `Snowbound & Storybound (${themeSelect.value}, ${sockStyle.value} socks)`;
+      if (giftWrap.checked) {
+        total += wrapPrice;
+        name += " + Gift Wrap";
+      }
+      if (customToggle.checked && textInput.value.trim()) {
+        total += customPrice;
+        name += ` | Tag: "${textInput.value.trim()}" | Font: ${fontSelect.value} | Color: ${colorSelect.options[colorSelect.selectedIndex].text}`;
+      }
+
+      addToCart({ name, price: total, category: "seasonal" });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="thank-you">
+      <h2>Thank You!</h2>
+      <p>Your message has been received and we’re already dreaming up something cozy just for you.</p>
+      <p>You’ll hear back from us within <strong>48 hours</strong>. We appreciate your continued support!</p>
+
+      <div class="promo-box">
+        <p>Use code <strong>BUGLOVE10</strong> for 10% off your next order!</p>
+      </div>
+
+      <div class="social-links">
+        <p>Follow us for cozy updates and new releases:</p>
+        <a href="https://instagram.com/craftedbybug" target="_blank">Instagram</a> |
+        <a href="https://facebook.com/craftedbybug" target="_blank">Facebook</a>
+      </div>
+
+      <a href="index.html" class="button">Continue Shopping</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Crafted by Bug logo" />
+    </div>
+    <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+  <!-- 🧮 Update Cart Count from localStorage -->
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cart-count').textContent = cart.length;
+  </script>
+</body>
+</html>

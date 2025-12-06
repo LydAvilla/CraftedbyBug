@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Farm Lead</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html" class="active">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+      <!--
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+      -->
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="pet-grid">
+    <div class="pet-item">
+      <!-- Inner bordered card -->
+      <div class="pet-card-inner">
+        <h2>Farm Lead</h2>
+
+        <!-- Image gallery -->
+        <div class="gallery">
+          <!-- Main showcase image -->
+          <img id="mainImage" src="pets3a.png" alt="Farm Lead in Blue" />
+
+          <!-- Thumbnails arranged in 2 rows of 3 -->
+          <div class="thumbnail-grid">
+            <img class="thumbnail" src="pets3b.png" alt="Farm Lead in Blue" data-color="blue" />
+            <img class="thumbnail" src="pets3c.png" alt="Farm Lead in Orange" data-color="orange" />
+            <img class="thumbnail" src="pets3d.png" alt="Farm Lead in Forest Green" data-color="forest green" />
+            <img class="thumbnail" src="pets3e.png" alt="Farm Lead in Purple" data-color="purple" />
+            <img class="thumbnail" src="pets3f.png" alt="Farm Lead in Black" data-color="black" />
+            <img class="thumbnail" src="pets3g.png" alt="Farm Lead in Purple" data-color="purple" />
+            <!--<img class="thumbnail" src="pets3g.png" alt="Farm Lead in Pink" data-color="pink" />-->
+          </div>
+        </div>
+
+        <p>Durable and comfortable lead for training, trail, or turnout. Perfect for any farm friend! 🐴🐑🐐</p>
+      </div>
+
+      <!-- Color Options -->
+      <div id="colorOptions">
+        <h4>Choose Color 1</h4>
+        <select id="color1">
+          <option value="orange">Orange</option>
+          <option value="blue" selected>Blue</option>
+          <option value="maroon">Maroon</option>
+          <option value="forest green">Forest Green</option>
+          <option value="black">Black</option>
+          <option value="grey">Grey</option>
+          <option value="purple">Purple</option>
+          <option value="pink">Pink</option>
+        </select>
+
+        <h4>Choose Color 2</h4>
+        <select id="color2">
+          <option value="orange">Orange</option>
+          <option value="blue">Blue</option>
+          <option value="maroon">Maroon</option>
+          <option value="forest green">Forest Green</option>
+          <option value="black">Black</option>
+          <option value="grey">Grey</option>
+          <option value="purple">Purple</option>
+          <option value="pink">Pink</option>
+        </select>
+      </div>
+
+      <p class="price" id="priceDisplay">$30.00</p>
+      <button class="add-to-cart" data-product="farmlead">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const addToCartBtn = document.querySelector(".add-to-cart");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const mainImage = document.getElementById("mainImage");
+    const thumbnails = document.querySelectorAll(".thumbnail");
+
+    const color1Select = document.getElementById("color1");
+    const color2Select = document.getElementById("color2");
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.color1 === item.color1 &&
+        c.color2 === item.color2
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🖼️ Thumbnail click updates main image
+    thumbnails.forEach(thumb => {
+      thumb.addEventListener("click", () => {
+        const color = thumb.dataset.color;
+        mainImage.src = thumb.src;
+        mainImage.alt = `Horse Lead in ${color}`;
+        color1Select.value = color; // sync dropdown with clicked thumbnail
+      });
+    });
+
+    // 🐴 Add to Cart click
+    addToCartBtn.addEventListener("click", () => {
+      const product = addToCartBtn.dataset.product;
+      const basePrice = 30.00;
+      const image = mainImage?.getAttribute("src") || "";
+
+      const color1Value = color1Select?.value || "";
+      const color2Value = color2Select?.value || "";
+
+      const name = `Horse Lead | Color 1: ${color1Value} | Color 2: ${color2Value}`;
+
+      addToCart({
+        name,
+        product,
+        price: basePrice,
+        image,
+        category: "pets",
+        color1: color1Value,
+        color2: color2Value
+      });
+    });
+
+    updateCartCount();
+  });
+</script>
+
+
+</body>
+</html>

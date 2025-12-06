@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build-a-Bundle Station – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .preview-container {
+      position: relative;
+      display: inline-block;
+    }
+    #previewImage {
+      width: 300px;
+      height: auto;
+    }
+    #customText {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      color: #4b2e2e;
+      pointer-events: none;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html" class="active">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+
+      
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-page">
+      <h2>Blind Date Build-a-Bundle</h2>
+
+      <div class="preview-container">
+        <img id="previewImage" src="bundle.png" alt="Bundle Preview" />
+        <div id="customText" class="hidden">Your Message Here</div>
+      </div>
+
+      <p>Choose your book genre, a cozy item, and an accessory, and I'll do the rest... but don't peak!</p>
+
+      <form id="bundleForm">
+        <label for="bookSelect">Choose a book genre:</label>
+        <select id="bookSelect">
+          <option value="romance">Romance</option>
+          <option value="spicy">Spicy Romance</option>
+          <option value="mystery">Mystery</option>
+          <option value="fantasy">Fantasy</option>
+          <option value="thriller">Thriller</option>
+        </select>
+
+        <br /><br />
+
+        <label for="cozySelect">Choose a cozy item:</label>
+        <select id="cozySelect">
+          <option value="mug">Mug</option>
+          <option value="socks">Socks</option>
+          <option value="candle">Candle</option>
+        </select>
+
+        <br /><br />
+
+        <label for="accessorySelect">Choose an accessory:</label>
+        <select id="accessorySelect">
+          <option value="bookmark">Bookmark</option>
+          <option value="stickers">Sticker Pack</option>
+          <option value="keychain">Keychain</option>
+        </select>
+
+        <br /><br />
+
+        <label>
+          <input type="checkbox" id="customToggle" />
+          Add custom message (+$2.00)
+        </label>
+
+        <div id="textOptions" class="hidden">
+          <input type="text" id="textInput" placeholder="e.g. Lydia’s Cozy Bundle" maxlength="40" />
+          <select id="fontSelect">
+            <option value="Georgia">Georgia</option>
+            <option value="Cursive">Cursive</option>
+            <option value="Sans-serif">Sans-serif</option>
+          </select>
+        </div>
+
+        <p id="priceDisplay">Price: $35.00</p>
+        <button type="submit">Add to Cart</button>
+      </form>
+    </section>
+  </main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const bookPrice = 10.00;
+    const accessoryPrice = 5.00;
+    const customPrice = 2.00;
+
+    const cozyPrices = {
+      mug: 10.00,
+      socks: 10.00,
+      candle: 10.00
+    };
+
+    const bookSelect = document.getElementById("bookSelect");
+    const cozySelect = document.getElementById("cozySelect");
+    const accessorySelect = document.getElementById("accessorySelect");
+    const customToggle = document.getElementById("customToggle");
+    const textOptions = document.getElementById("textOptions");
+    const textInput = document.getElementById("textInput");
+    const fontSelect = document.getElementById("fontSelect");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const previewImage = document.getElementById("previewImage");
+    const customText = document.getElementById("customText");
+    const cartCount = document.getElementById("cart-count");
+    const bundleForm = document.getElementById("bundleForm");
+
+    function updatePreview() {
+      previewImage.src = `bundle.png`;
+      //previewImage.src = `bundle-${bookSelect.value}-${cozySelect.value}-${accessorySelect.value}.jpg`;
+    }
+
+    function updateText() {
+      customText.textContent = textInput.value;
+      customText.style.fontFamily = fontSelect.value;
+    }
+
+    function updatePrice() {
+      let total = bookPrice + accessoryPrice + cozyPrices[cozySelect.value];
+      if (customToggle.checked) total += customPrice;
+      priceDisplay.textContent = `Price: $${total.toFixed(2)}`;
+    }
+
+    function updateCartCount() {
+      let cart = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem("cart"));
+        if (Array.isArray(stored)) {
+          cart = stored.filter(item =>
+            item &&
+            typeof item.name === "string" &&
+            typeof item.price === "number" &&
+            typeof item.quantity === "number"
+          );
+        }
+      } catch {
+        localStorage.removeItem("cart");
+      }
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function addToCart(item) {
+      let cart = [];
+      try {
+        const stored = JSON.parse(localStorage.getItem("cart"));
+        if (Array.isArray(stored)) {
+          cart = stored;
+        }
+      } catch {
+        cart = [];
+      }
+
+      const existing = cart.find(c => c.name === item.name);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // Event listeners
+    bookSelect.addEventListener("change", updatePreview);
+    cozySelect.addEventListener("change", () => {
+      updatePreview();
+      updatePrice();
+    });
+    accessorySelect.addEventListener("change", updatePreview);
+
+    customToggle.addEventListener("change", () => {
+      const enabled = customToggle.checked;
+      textOptions.classList.toggle("hidden", !enabled);
+      customText.classList.toggle("hidden", !enabled);
+      updatePrice();
+    });
+
+    textInput.addEventListener("input", updateText);
+    fontSelect.addEventListener("change", updateText);
+
+    // Initialize
+    updatePreview();
+    updateText();
+    updatePrice();
+    updateCartCount();
+
+    bundleForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let total = bookPrice + accessoryPrice + cozyPrices[cozySelect.value];
+      let name = `Build-a-Bundle (${bookSelect.value}, ${cozySelect.value}, ${accessorySelect.value})`;
+
+      if (customToggle.checked && textInput.value.trim()) {
+        total += customPrice;
+        name += ` | Message: "${textInput.value.trim()}" | Font: ${fontSelect.value}`;
+      }
+
+      addToCart({ name, price: total, category: "bookish" });
+    });
+  });
+</script>
+
+
+</body>
+</html>

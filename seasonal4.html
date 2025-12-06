@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Winter Reading Nook</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html" class="active">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="winterreadingnook" class="product-detail">
+      <h2>Winter Reading Nook</h2>
+      <p class="seasonal-intro">Create your cozy corner with this bookish bundle of warmth and wonder.</p>
+
+      <div class="seasonal-item">
+        <img src="seasonal4.jpg" alt="Winter Reading Nook" />
+        <h3>Includes blanket, pillow, bookmark, and blind date book</h3>
+        <p class="price">$48.00</p>
+
+        <!-- Optional customization -->
+        <label for="book-genre">Choose your blind date book genre:</label>
+        <select id="book-genre" name="book-genre">
+          <option value="">Select genre</option>
+          <option value="romance">Romance</option>
+          <option value="mystery">Mystery</option>
+          <option value="fantasy">Fantasy</option>
+          <option value="nonfiction">Non-fiction</option>
+        </select>
+
+        <label for="pillow-color">Choose your pillow color:</label>
+        <input type="text" id="pillow-color" name="pillow-color" placeholder="e.g. Cream, Forest Green" />
+
+        <button class="add-to-cart" data-product="winterreadingnook">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const genreSelect = document.getElementById("book-genre");
+    const pillowInput = document.getElementById("pillow-color");
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.customText === item.customText &&
+        c.customColor === item.customColor
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    updateCartCount();
+
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const productId = button.getAttribute("data-product");
+        const itemContainer = button.closest(".seasonal-item");
+        const name = document.querySelector("h2")?.textContent?.trim() || productId;
+        const priceText = itemContainer?.querySelector(".price")?.textContent?.replace("$", "") || "0";
+        const price = parseFloat(priceText);
+        const image = itemContainer?.querySelector("img")?.getAttribute("src") || "";
+
+        const genre = genreSelect?.value?.trim() || "";
+        const pillowColor = pillowInput?.value?.trim() || "";
+
+        if (!genre) {
+          alert("Please select a book genre before adding to cart.");
+          return;
+        }
+
+        const fullName = `${name} – Genre: ${genre}${pillowColor ? " – Pillow: " + pillowColor : ""}`;
+
+        addToCart({
+          name: fullName,
+          price,
+          image,
+          category: "seasonal",
+          customText: genre,
+          customColor: pillowColor
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

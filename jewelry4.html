@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Custom Necklace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html" class="active">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="jewelry-grid">
+    <div class="jewelry-item">
+      <img id="productImage" src="jewelry4.png" alt="Custom Necklace Charm" />
+      <h3>Custom Charm</h3>
+      <p>Engrave a name, date, or word that matters most — available in circular or rectangle shapes, and three cozy finishes.</p>
+
+      <label for="shapeSelect">Choose shape:</label>
+      <select id="shapeSelect">
+        <option value="circular" selected>Circular</option>
+        <option value="rectangle">Horizontal Rectangle</option>
+      </select>
+
+      <label for="metalSelect">Choose metal:</label>
+      <select id="metalSelect">
+        <option value="silver" selected>Silver</option>
+        <option value="rosegold">Rose Gold</option>
+        <option value="gold">Gold</option>
+      </select>
+
+      <label for="customText">Engraving:</label>
+      <input type="text" id="customText" placeholder="Enter your custom text" />
+
+      <label for="customFont">Choose a font:</label>
+      <select id="customFont">
+        <option value="Quicksand">Quicksand</option>
+        <option value="Dancing Script">Dancing Script</option>
+        <option value="Playfair Display">Playfair Display</option>
+        <option value="Courier New">Courier New</option>
+      </select>
+
+      <label>
+        <input type="checkbox" id="addImageCheckbox" />
+        Add custom image (+$8)
+      </label>
+
+      <div id="imageUploadSection" style="display: none;">
+        <label for="customImage">Upload your design:</label>
+        <input type="file" id="customImage" accept="image/*" />
+      </div>
+
+      <p class="price" id="priceDisplay">$30.00</p>
+      <button class="add-to-cart" data-product="ovalcharm">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const addToCartBtn = document.querySelector(".add-to-cart");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const productImage = document.getElementById("productImage");
+    const shapeSelect = document.getElementById("shapeSelect");
+    const metalSelect = document.getElementById("metalSelect");
+    const customTextInput = document.getElementById("customText");
+    const customFontSelect = document.getElementById("customFont");
+    const addImageCheckbox = document.getElementById("addImageCheckbox");
+    const imageUploadSection = document.getElementById("imageUploadSection");
+    const customImageInput = document.getElementById("customImage");
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // 🎨 Dynamic image switching
+    function updateImage() {
+      const shape = shapeSelect.value;
+      const metal = metalSelect.value;
+      productImage.src = `jewelry4.png`;
+    }
+
+    shapeSelect.addEventListener("change", updateImage);
+    metalSelect.addEventListener("change", updateImage);
+
+    // 💰 Price update based on image checkbox
+    function updatePrice() {
+      const basePrice = 30;
+      const imageFee = addImageCheckbox.checked ? 8 : 0;
+      const total = basePrice + imageFee;
+      priceDisplay.textContent = `$${total.toFixed(2)}`;
+    }
+
+    addImageCheckbox.addEventListener("change", () => {
+      imageUploadSection.style.display = addImageCheckbox.checked ? "block" : "none";
+      updatePrice();
+    });
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.shape === item.shape &&
+        c.metal === item.metal &&
+        c.customText === item.customText &&
+        c.customFont === item.customFont &&
+        c.customImage === item.customImage
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🛒 Add to cart click
+    addToCartBtn.addEventListener("click", () => {
+      const product = addToCartBtn.dataset.product;
+      const shape = shapeSelect.value;
+      const metal = metalSelect.value;
+      const customText = customTextInput?.value?.trim() || "";
+      const customFont = customFontSelect?.value || "";
+      const customImage = addImageCheckbox.checked ? (customImageInput?.files?.[0]?.name || "") : "";
+      const price = addImageCheckbox.checked ? 38 : 30;
+      const image = productImage?.getAttribute("src") || "";
+
+      if (!customText && !customImage) {
+        alert("Please enter engraving text or upload a design for your custom charm.");
+        return;
+      }
+
+      const name = `Custom Charm – ${shape} – ${metal}` +
+        (customText ? ` – "${customText}" (${customFont})` : "") +
+        (customImage ? ` – Image: ${customImage}` : "");
+
+      addToCart({
+        name,
+        product,
+        price,
+        image,
+        category: "jewelry",
+        shape,
+        metal,
+        customText,
+        customFont,
+        customImage
+      });
+    });
+
+    updateCartCount();
+    updateImage();
+    updatePrice();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .preview-container {
+      position: relative;
+      display: inline-block;
+    }
+    #previewImage {
+      width: 300px;
+      height: auto;
+    }
+    #customText {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+      color: #4b2e2e;
+      text-align: center;
+      pointer-events: none;
+      white-space: pre-wrap;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html" class="active">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+
+      <!--
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+      -->
+      
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="product-page">
+    <h2>Bookmarks</h2>
+
+    <div class="preview-container">
+      <img id="previewImage" src="bookmark.jpg" alt="Bookmark Preview" />
+      <div id="customText" class="hidden">Your Text Here</div>
+    </div>
+
+    <p>Choose your style, magnetic or original, personalize with text, and wrap it up with love.</p>
+
+    <form id="cozyForm">
+      <label for="bookmarkType">Bookmark type:</label>
+      <select id="bookmarkType">
+        <option value="magnetic">Magnetic</option>
+        <option value="wooden">Original Wooden</option>
+      </select>
+
+      <!-- Magnetic Options -->
+      <div id="magneticOptions">
+        <label for="magneticDesign">Design style:</label>
+        <select id="magneticDesign">
+          <option value="onemorechapter">Just one more chapter</option>
+          <option value="nerd">Nerd</option>
+          <option value="initials">Initials</option>
+        </select>
+
+        <br /><br />
+
+        <label for="magneticColor">Color:</label>
+        <select id="magneticColor">
+          <option value="pink">Pink</option>
+          <option value="peach">Peach</option>
+          <option value="lilac">Lilac</option>
+          <option value="yellow">Yellow</option>
+          <option value="mauve">Mauve</option>
+          <option value="purple">Purple</option>
+        </select>
+
+        <div id="initialsOptions" class="hidden">
+          <br />
+          <label for="initialsInput">Enter initials:</label>
+          <input type="text" id="initialsInput" maxlength="4" placeholder="e.g. LB" />
+
+          <br /><br />
+
+          <label for="initialsFont">Text style:</label>
+          <select id="initialsFont">
+            <option value="Georgia">Georgia</option>
+            <option value="Cursive">Cursive</option>
+            <option value="Sans-serif">Sans-serif</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Wooden Options -->
+      <div id="woodenOptions" class="hidden">
+        <label for="woodenDesign">Design:</label>
+        <select id="woodenDesign">
+          <option value="floral">Floral</option>
+          <option value="mountains">Mountains</option>
+          <option value="onemorechapter">One more chapter</option>
+          <option value="firstlove">First love is irreplaceable</option>
+          <option value="name">Name</option>
+        </select>
+
+        <div id="nameOptions" class="hidden">
+          <br />
+          <label for="nameInput">Enter name:</label>
+          <input type="text" id="nameInput" maxlength="30" placeholder="e.g. Lydia" />
+
+          <br /><br />
+
+          <label for="nameFont">Text style:</label>
+          <select id="nameFont">
+            <option value="Georgia">Georgia</option>
+            <option value="Cursive">Cursive</option>
+            <option value="Sans-serif">Sans-serif</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="priceDisplay">Price: $4.00</p>
+      <button type="submit">Add to Cart</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const basePrice = 4.00;
+
+    const previewImage = document.getElementById("previewImage");
+    const customText = document.getElementById("customText");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const cartCount = document.getElementById("cart-count");
+    const cozyForm = document.getElementById("cozyForm");
+
+    const bookmarkType = document.getElementById("bookmarkType");
+    const magneticOptions = document.getElementById("magneticOptions");
+    const woodenOptions = document.getElementById("woodenOptions");
+
+    const magneticDesign = document.getElementById("magneticDesign");
+    const magneticColor = document.getElementById("magneticColor");
+    const initialsOptions = document.getElementById("initialsOptions");
+    const initialsInput = document.getElementById("initialsInput");
+    const initialsFont = document.getElementById("initialsFont");
+
+    const woodenDesign = document.getElementById("woodenDesign");
+    const nameOptions = document.getElementById("nameOptions");
+    const nameInput = document.getElementById("nameInput");
+    const nameFont = document.getElementById("nameFont");
+
+    function updatePreview() {
+      const type = bookmarkType.value;
+      const designMagnetic = magneticDesign.value;
+      const designWooden = woodenDesign.value;
+
+      if (type === "magnetic" && designMagnetic === "onemorechapter") {
+        previewImage.src = "bookmarkonemore.png";
+      } else if (type === "magnetic" && designMagnetic === "nerd") {
+        previewImage.src = "bookmarknerd.png";
+      } else if (type === "wooden" && designWooden === "floral") {
+        previewImage.src = "bookmarkfloral.png";
+      } else if (type === "wooden" && designWooden === "mountains") {
+        previewImage.src = "bookmarkmountain.png";
+      } else if (type === "wooden" && designWooden === "onemorechapter") {
+        previewImage.src = "bookmarkonemor.png";
+      } else if (type === "wooden" && designWooden === "name") {
+        previewImage.src = "bookmarkname.png";
+      } else {
+        previewImage.src = type === "magnetic" ? "bookmark1.png" : "bookmark2.png";
+      }
+    }
+
+    function updateCustomText() {
+      const type = bookmarkType.value;
+      if (type === "magnetic" && magneticDesign.value === "initials") {
+        customText.textContent = initialsInput.value.trim();
+        customText.style.fontFamily = initialsFont.value;
+        customText.classList.remove("hidden");
+      } else if (type === "wooden" && woodenDesign.value === "name") {
+        customText.textContent = nameInput.value.trim();
+        customText.style.fontFamily = nameFont.value;
+        customText.classList.remove("hidden");
+      } else {
+        customText.classList.add("hidden");
+      }
+    }
+
+    function updatePrice() {
+      let total = basePrice;
+      priceDisplay.textContent = `Price: $${total.toFixed(2)}`;
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c => c.name === item.name);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    function updateBookmarkType() {
+      const type = bookmarkType.value;
+      magneticOptions.classList.toggle("hidden", type !== "magnetic");
+      woodenOptions.classList.toggle("hidden", type !== "wooden");
+      updatePreview();
+      updateCustomText();
+    }
+
+    function updateMagneticDesign() {
+      initialsOptions.classList.toggle("hidden", magneticDesign.value !== "initials");
+      updatePreview();
+      updateCustomText();
+    }
+
+    function updateWoodenDesign() {
+      nameOptions.classList.toggle("hidden", woodenDesign.value !== "name");
+      updatePreview();
+      updateCustomText();
+    }
+
+    // Event listeners
+    bookmarkType.addEventListener("change", updateBookmarkType);
+    magneticDesign.addEventListener("change", updateMagneticDesign);
+    magneticColor.addEventListener("change", updatePreview);
+    initialsInput.addEventListener("input", updateCustomText);
+    initialsFont.addEventListener("change", updateCustomText);
+    woodenDesign.addEventListener("change", updateWoodenDesign);
+    nameInput.addEventListener("input", updateCustomText);
+    nameFont.addEventListener("change", updateCustomText);
+
+    cozyForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let total = basePrice;
+      let name = `Bookmark`;
+      let image = "";
+
+      const type = bookmarkType.value;
+
+      if (type === "magnetic") {
+        const design = magneticDesign.value;
+        const color = magneticColor.value;
+        name += ` | Magnetic | ${design} | Color: ${color}`;
+
+        if (design === "onemorechapter") {
+          image = "bookmarkonemore.png";
+        } else if (design === "nerd") {
+          image = "bookmarknerd.png";
+        } else {
+          image = "bookmark1.png";
+        }
+
+        if (design === "initials" && initialsInput.value.trim()) {
+          name += ` | Initials: ${initialsInput.value.trim()} | Font: ${initialsFont.value}`;
+        }
+      } else {
+        const design = woodenDesign.value;
+        name += ` | Wooden | ${design}`;
+
+        if (design === "floral") {
+          image = "bookmarkfloral.png";
+        } else if (design === "mountains") {
+          image = "bookmarkmountain.png";
+        } else if (design === "onemorechapter") {
+          image = "bookmarkonemor.png";
+        } else if (design === "name") {
+          image = "bookmarkname.png";
+        } else {
+          image = "bookmark2.png";
+        }
+
+        if (design === "name" && nameInput.value.trim()) {
+          name += ` | Name: ${nameInput.value.trim()} | Font: ${nameFont.value}`;
+        }
+      }
+
+      addToCart({ name, price: total, category: "bookish", image });
+    });
+
+    // Initialize
+    updateBookmarkType();
+    updateMagneticDesign();
+    updateWoodenDesign();
+    updatePreview();
+    updateCustomText();
+    updatePrice();
+    updateCartCount();
+  });
+</script>
+</body>
+</html>

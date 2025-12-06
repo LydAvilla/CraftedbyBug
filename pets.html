@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Pets</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html" class="active">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+
+      <!--
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+      -->
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section id="pets">
+    <h2>Pets</h2>
+    <p>Because your pets deserve cozy bundles too!</p>
+
+    <!-- 🔍 Search Results -->
+    <div id="searchResults"></div>
+    <button id="clearSearch" style="display:none;">Clear Search</button>
+
+    <!-- 🐾 Unified Pet Product Grid -->
+    <div class="pet-grid">
+
+      <!-- Original items -->
+      <div class="pet-item">
+        <a href="pets1.html">
+          <img src="pets1.png" alt="Handmade Pet Bed" />
+          <h3>Handmade Pet Bed</h3>
+        </a>
+        <p>$38.00</p>
+        <!--<button class="add-to-cart" data-product="petbed">Add to Cart</button>-->
+      </div>
+
+      <div class="pet-item">
+        <a href="pets3.html">
+          <img src="pets3.png" alt="Farm Lead" />
+          <h3>Farm Lead</h3>
+        </a>
+        <p>$30.00</p>
+        <!--<button class="add-to-cart" data-product="farmlead">Add to Cart</button>-->
+      </div>
+
+      <div class="pet-item">
+        <a href="pets4.html">
+          <img src="pets4.png" alt="Rein Holder" />
+          <h3>Rein Holder<h3>
+          </h3>With choice of matching Saddle Safety Strap</h3>
+        </a>
+        <p>$15.00</p>
+      </div>
+
+      <div class="pet-item">
+        <a href="pets7.html">
+          <img src="pets7.png" alt="Dog Tag" />
+          <h3>Dog Tag</h3>
+        </a>
+        <p>Includes custom dog tag with pup name and ear outline on front, owner's name and number on back.</p>
+        <p>$15.00</p>
+        <!--<button class="add-to-cart" data-product="dogtag">Add to Cart</button>-->
+      </div>
+
+    </div> <!-- end unified grid -->
+  </section>
+</main>
+
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<!-- 🧮 Cart Logic -->
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name && c.details === item.details
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🐾 Add-to-cart button logic
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const productId = button.dataset.product;
+        const itemCard = button.closest(".pet-item");
+        const name = itemCard.querySelector("h3")?.textContent?.trim() || productId;
+        const priceText = itemCard.querySelector("p:last-of-type")?.textContent?.replace("$", "") || "0";
+        const price = parseFloat(priceText);
+        const image = itemCard.querySelector("img")?.getAttribute("src") || "";
+
+        let details = "";
+
+        // Example: future customization logic
+        if (productId === "dogtag") {
+          const customName = document.getElementById("dogName")?.value?.trim();
+          const ownerInfo = document.getElementById("ownerInfo")?.value?.trim();
+          if (customName || ownerInfo) {
+            details = `Dog: ${customName || "N/A"} | Owner: ${ownerInfo || "N/A"}`;
+          }
+        }
+
+        addToCart({
+          name,
+          product: productId,
+          price,
+          image,
+          category: "pets",
+          details
+        });
+      });
+    });
+
+    updateCartCount();
+  });
+</script>
+
+</body>
+</html>

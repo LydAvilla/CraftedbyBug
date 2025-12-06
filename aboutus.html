@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – About Us</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html" class="active">About Us</a></li>
+      </ul>
+      <!-- 🔍 Search Bar
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form> -->
+    </nav>
+
+    <!-- 🛒 Cart Icon -->
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+
+
+  <main>
+<section id="aboutus" class="about-us">
+  <h2>About Us</h2>
+
+  <p>Crafted by Bug was born from a blend of science, ladybugs and heart. With BS degrees in Biology and Chemistry, and an MS in Software Engineering, I’ve spent years immersed in the technical side of problem-solving.</p>
+
+  <p>But somewhere between the pipettes and coding, I felt a tug from the creative side of my brain — the part that loves thoughtful gifts and the joy of building something personal.</p>
+
+  <p>Every bundle, tag, and cozy creation is infused with warmth, intention, and a touch of whimsy. Whether you're customizing a gift for a loved one or spoiling your furry companion, Crafted by Bug is designed to feel like home.</p>
+
+  <p>At the heart of it all is a deep desire to serve — to make every customer feel seen, celebrated, and cared for. Great service is more than fast shipping or polished packaging; it’s about creating moments of comfort, connection, and delight — from the first click to the final unboxing.</p>
+
+  <p>Bug and Atta give me daily inspiration, and my husband, family, and friends give me strength. Together, they are the heartbeats behind Crafted by Bug.</p>
+
+  <div class="about-visuals">
+    <img src="BugAtta.jpg" alt="Bug and Atta" />
+    <blockquote>“Comfort is a gift — and every bundle should feel like a hug.”</blockquote>
+  </div>
+</section>
+  </main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<!-- 🧮 Update Cart Count from localStorage -->
+<script>
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  document.getElementById('cart-count').textContent = totalItems;
+</script>
+
+</body>
+</html>

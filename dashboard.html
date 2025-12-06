@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crafted by Bug Loyalty Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff8f2;
+      color: #4b2e2e;
+      padding: 2rem;
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      color: #d17c5c;
+    }
+    .summary {
+      background: #ffece0;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    }
+    label, input {
+      display: block;
+      margin: 0.5rem 0;
+    }
+    button {
+      background: #d17c5c;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #b85f45;
+    }
+  </style>
+</head>
+<body>
+  <h1>🐾 Loyalty Dashboard</h1>
+  <p>Enter your email to view your loyalty status:</p>
+  <label for="email">Email:</label>
+  <input type="email" id="email" placeholder="you@example.com" />
+  <button onclick="fetchLoyalty()">Check Loyalty</button>
+
+  <div id="result" class="summary" style="display:none;"></div>
+
+  <script>
+    async function fetchLoyalty() {
+      const email = document.getElementById("email").value.trim();
+      if (!email) return alert("Please enter your email.");
+
+      const res = await fetch("http://localhost:3000/api/loyalty-summary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+
+      const data = await res.json();
+      const result = document.getElementById("result");
+
+      if (!data.success) {
+        result.innerHTML = `<strong>${data.message}</strong>`;
+      } else {
+        result.innerHTML = `
+          <h2>Welcome back, ${data.firstName}!</h2>
+          <p>✨ You have <strong>${data.stamps}</strong> loyalty stamps.</p>
+          <p>🛍️ Total spent: <strong>$${data.totalSpent}</strong></p>
+          <p>📦 Purchases made: <strong>${data.purchaseCount}</strong></p>
+          <p>🕒 Last purchase: <strong>${new Date(data.lastPurchase).toLocaleString()}</strong></p>
+        `;
+      }
+
+      result.style.display = "block";
+    }
+  </script>
+</body>
+</html>

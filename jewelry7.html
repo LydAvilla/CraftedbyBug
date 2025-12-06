@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Name Necklace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html" class="active">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="jewelry-grid">
+    <div class="jewelry-item">
+      <img id="productImage" src="jewelry7.png" alt="Name Necklace" />
+      <h3>Name Necklace</h3>
+      <p>Personalize your necklace with a name and charm — available in three elegant finishes.</p>
+
+      <!-- Finish Options -->
+      <label>Select a finish:</label>
+      <div class="design-options">
+        <label><input type="radio" name="design" value="Silver" checked /> Silver</label>
+        <label><input type="radio" name="design" value="Rose Gold" /> Rose Gold</label>
+        <label><input type="radio" name="design" value="Gold" /> Gold</label>
+      </div>
+
+      <!-- Name Input (always visible) -->
+      <label for="necklaceName">Enter a name or text:</label>
+      <input type="text" id="necklaceName" maxlength="10" placeholder="e.g., Lydia, Love, Strength" />
+
+      <!-- Charm Choice -->
+      <label for="charmChoice">Choose a charm:</label>
+      <select id="charmChoice">
+        <option value="animal">Animal</option>
+        <option value="occupation">Occupation</option>
+        <option value="sport">Sport</option>
+        <option value="insect">Insect</option>
+        <option value="leaf">Leaf</option>
+        <option value="baby">Baby</option>
+        <option value="treeoflife">Tree of Life</option>
+        <option value="ocean">Ocean</option>
+        <option value="holiday">Holiday</option>
+        <option value="skulls">Skulls</option>
+        <option value="heart">Heart</option>
+        <option value="star">Star</option>
+        <option value="travel">Travel</option>
+      </select>
+
+      <!-- Optional Charm Description -->
+      <label for="charmDescription">Describe your charm (optional):</label>
+      <input type="text" id="charmDescription" placeholder="e.g., Labrador dog, soccer ball" />
+
+      <!-- Back Inscription Option -->
+      <div class="inscription-option">
+        <label><input type="checkbox" id="addInscription" /> Add back inscription (+$3)</label>
+        <input type="text" id="inscriptionText" placeholder="Enter inscription text" style="display:none;" />
+      </div>
+
+      <p class="price" id="priceDisplay">$33.00</p>
+      <button class="add-to-cart" data-product="namenecklace">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const addToCartBtn = document.querySelector(".add-to-cart");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const productImage = document.getElementById("productImage");
+    const designRadios = document.querySelectorAll('input[name="design"]');
+    const necklaceName = document.getElementById("necklaceName");
+    const charmChoice = document.getElementById("charmChoice");
+    const charmDescription = document.getElementById("charmDescription");
+    const addInscription = document.getElementById("addInscription");
+    const inscriptionText = document.getElementById("inscriptionText");
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ ...item, quantity: 1 });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🎨 Design switching
+    designRadios.forEach(radio => {
+      radio.addEventListener("change", () => {
+        productImage.src = "jewelry7.png"; // stays same preview
+      });
+    });
+
+    // ✍️ Toggle inscription text box
+    addInscription.addEventListener("change", () => {
+      if (addInscription.checked) {
+        inscriptionText.style.display = "block";
+        priceDisplay.textContent = "$36.00"; // add $3
+      } else {
+        inscriptionText.style.display = "none";
+        priceDisplay.textContent = "$33.00";
+      }
+    });
+
+    // 🛒 Add to cart click
+    addToCartBtn.addEventListener("click", () => {
+      const product = addToCartBtn.dataset.product;
+      const design = document.querySelector('input[name="design"]:checked')?.value || "Silver";
+      let price = parseFloat(priceDisplay.textContent.replace("$", ""));
+      const image = productImage?.getAttribute("src") || "";
+      const nameText = necklaceName.value.trim();
+      const charm = charmChoice.value;
+      const charmDesc = charmDescription.value.trim();
+      const inscription = addInscription.checked ? inscriptionText.value.trim() : "";
+
+      // Validate name field
+      if (!nameText) {
+        alert("Please enter a name or text (max 10 characters) for the necklace.");
+        return;
+      }
+
+      const name = `Name Necklace – ${design} | Name: ${nameText} | Charm: ${charm}${charmDesc ? " (" + charmDesc + ")" : ""}${inscription ? " | Inscription: " + inscription : ""}`;
+
+      addToCart({
+        name,
+        product,
+        price,
+        image,
+        category: "jewelry",
+        design,
+        nameText,
+        charm,
+        charmDesc,
+        inscription
+      });
+    });
+
+    updateCartCount();
+  });
+</script>
+</body>
+</html>

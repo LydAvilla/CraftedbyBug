@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bug’s Cozy Corner – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="script.js" defer></script>
+  <style>
+    .preview-container {
+      position: relative;
+      display: inline-block;
+    }
+    #previewImage {
+      width: 300px;
+      height: auto;
+    }
+    #customText {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+      color: #4b2e2e;
+      text-align: center;
+      pointer-events: none;
+      white-space: pre-wrap;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html" class="active">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+
+      <!--
+      <form id="searchForm" class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search..." required />
+        <button type="submit">🔍</button>
+      </form>
+      -->
+      
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-page">
+      <h2>Bug’s Cozy Corner Bookmark</h2>
+
+      <div class="preview-container">
+        <img id="previewImage" src="bookmark-floral.jpg" alt="Bookmark Preview" />
+        <div id="customText" class="hidden">Your Text Here</div>
+      </div>
+
+      <p>Choose your style, add a tassel, personalize with text, and wrap it up with love.</p>
+
+      <form id="cozyForm">
+        <label for="designSelect">Design style:</label>
+        <select id="designSelect">
+          <option value="floral">Floral</option>
+          <option value="minimalist">Minimalist</option>
+          <option value="vintage">Vintage</option>
+        </select>
+
+        <br /><br />
+
+        <label>
+          <input type="checkbox" id="tasselOption" />
+          Add tassel (+$1.50)
+        </label>
+
+        <br /><br />
+
+        <label>
+          <input type="checkbox" id="giftWrap" />
+          Add gift wrap (+$2.00)
+        </label>
+
+        <br /><br />
+
+        <label>
+          <input type="checkbox" id="customToggle" />
+          Add custom text (+$2.00)
+        </label>
+
+        <div id="textOptions" class="hidden">
+          <br />
+          <label for="textInput">Enter your text:</label><br />
+          <input type="text" id="textInput" placeholder="e.g. Lydia’s Cozy Corner" maxlength="40" />
+
+          <br /><br />
+
+          <label for="fontSelect">Font style:</label>
+          <select id="fontSelect">
+            <option value="Georgia">Georgia</option>
+            <option value="Cursive">Cursive</option>
+            <option value="Sans-serif">Sans-serif</option>
+          </select>
+
+          <br /><br />
+
+          <label for="colorSelect">Text color:</label>
+          <select id="colorSelect">
+            <option value="#4b2e2e">Burgundy</option>
+            <option value="#6b8e23">Sage</option>
+            <option value="#1e3a5f">Navy</option>
+          </select>
+        </div>
+
+        <br />
+        <p id="priceDisplay">Price: $4.00</p>
+        <button type="submit">Add to Cart</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Crafted by Bug logo" />
+    </div>
+    <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+  <script>
+    const basePrice = 4.00;
+    const tasselPrice = 1.50;
+    const wrapPrice = 2.00;
+    const customPrice = 2.00;
+
+    const designSelect = document.getElementById("designSelect");
+    const tasselOption = document.getElementById("tasselOption");
+    const giftWrap = document.getElementById("giftWrap");
+    const customToggle = document.getElementById("customToggle");
+    const textOptions = document.getElementById("textOptions");
+    const textInput = document.getElementById("textInput");
+    const fontSelect = document.getElementById("fontSelect");
+    const colorSelect = document.getElementById("colorSelect");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const previewImage = document.getElementById("previewImage");
+    const customText = document.getElementById("customText");
+    const cozyForm = document.getElementById("cozyForm");
+
+    function updatePreview() {
+      const design = designSelect.value;
+      const tassel = tasselOption.checked ? "-tassel" : "";
+      previewImage.src = `bookmark-${design}${tassel}.jpg`;
+    }
+
+    function updateText() {
+      customText.textContent = textInput.value;
+      customText.style.fontFamily = fontSelect.value;
+      customText.style.color = colorSelect.value;
+    }
+
+    function updatePrice() {
+      let total = basePrice;
+      if (tasselOption.checked) total += tasselPrice;
+      if (giftWrap.checked) total += wrapPrice;
+      if (customToggle.checked) total += customPrice;
+      priceDisplay.textContent = `Price: $${total.toFixed(2)}`;
+    }
+
+    designSelect.addEventListener("change", updatePreview);
+    tasselOption.addEventListener("change", () => {
+      updatePreview();
+      updatePrice();
+    });
+    giftWrap.addEventListener("change", updatePrice);
+    customToggle.addEventListener("change", () => {
+      const enabled = customToggle.checked;
+      textOptions.classList.toggle("hidden", !enabled);
+      customText.classList.toggle("hidden", !enabled);
+      updatePrice();
+    });
+
+    textInput.addEventListener("input", updateText);
+    fontSelect.addEventListener("change", updateText);
+    colorSelect.addEventListener("change", updateText);
+
+    updatePreview();
+    updatePrice();
+
+    cozyForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let total = basePrice;
+      let name = `Bug’s Cozy Corner (${designSelect.value})`;
+      if (tasselOption.checked) {
+        total += tasselPrice;
+        name += " + Tassel";
+      }
+      if (giftWrap.checked) {
+        total += wrapPrice;
+        name += " + Gift Wrap";
+      }
+      if (customToggle.checked && textInput.value.trim()) {
+        total += customPrice;
+        name += ` | Text: "${textInput.value.trim()}"`;
+        name += ` | Font: ${fontSelect.value}`;
+        name += ` | Color: ${colorSelect.options[colorSelect.selectedIndex].text}`;
+      }
+
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price: total });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      document.getElementById("cart-count").textContent = cart.length;
+      alert("Added to cart!");
+    });
+  </script>
+</body>
+</html>

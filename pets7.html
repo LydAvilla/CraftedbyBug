@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Custom Dog Tag</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html" class="active">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="pet-grid">
+    <div class="pet-item">
+      <!-- Inner bordered card -->
+      <div class="pet-card-inner">
+        <h2>Custom Dog Tag</h2>
+        <img id="productImage" src="pets7a.png" alt="Dog Tag Preview" />
+        <p>Celebrate your pup’s personality with this custom dog tag! Choose a shape, color, and add extras for personalization.</p>
+      </div>
+
+      <!-- Options outside the bordered card -->
+      <div id="tagOptions">
+        <h4>Shape</h4>
+        <label><input type="radio" name="tagShape" value="bone" checked> Bone</label>
+        <label><input type="radio" name="tagShape" value="circle"> Circle</label>
+        <label><input type="radio" name="tagShape" value="oval"> Oval</label>
+
+        <h4>Color</h4>
+        <select id="tagColor">
+          <option value="pink">Pink</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="black">Black</option>
+          <option value="orange">Orange</option>
+          <option value="silver">Silver</option>
+          <option value="purple">Purple</option>
+          <option value="red">Red</option>
+        </select>
+
+        <h4>Extras</h4>
+        <label><input type="checkbox" id="addCharm" /> Add charm and custom paw print (+$10)</label><br>
+        <label><input type="checkbox" id="addEngraving" /> Engrave owner's name & phone (+$5)</label>
+
+        <!-- Engraving input fields -->
+        <div id="engravingFields" style="display:none; margin-top: 15px;" class="engraving-container">
+          <div class="engraving-field">
+            <label for="ownerFirst">Owner's First Name:</label>
+            <input type="text" id="ownerFirst" />
+          </div>
+          <div class="engraving-field">
+            <label for="ownerLast">Owner's Last Name (optional):</label>
+            <input type="text" id="ownerLast" />
+          </div>
+          <div class="engraving-field">
+            <label for="ownerPhone">Phone Number:</label>
+            <input type="text" id="ownerPhone" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Price and cart -->
+      <p class="price" id="priceDisplay">$15.00</p>
+      <button class="add-to-cart" data-product="dogtag">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="logo.png" alt="Crafted by Bug logo" />
+    </div>
+
+    <div class="social-links">
+      <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+      </a>
+      <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+      </a>
+    </div>
+
+    <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const addToCartBtn = document.querySelector(".add-to-cart");
+    const productImage = document.getElementById("productImage");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const addCharm = document.getElementById("addCharm");
+    const addEngraving = document.getElementById("addEngraving");
+    const engravingFields = document.getElementById("engravingFields");
+
+    const basePrice = 15;
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    // 💲 Update price display
+    function updatePrice() {
+      let total = basePrice;
+      if (addCharm.checked) total += 10;
+      if (addEngraving.checked) total += 5;
+      priceDisplay.textContent = `$${total.toFixed(2)}`;
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // ✍️ Toggle engraving fields
+    addEngraving.addEventListener("change", () => {
+      engravingFields.style.display = addEngraving.checked ? "block" : "none";
+      updatePrice();
+    });
+
+    // 🐾 Toggle charm price + preview image
+    addCharm.addEventListener("change", () => {
+      updatePrice();
+      if (addCharm.checked) {
+        productImage.src = "pets7.png";  // show charm preview
+      } else {
+        productImage.src = "pets7a.png"; // revert to default preview
+      }
+    });
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c => c.name === item.name && c.price === item.price);
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🛒 Add to Cart click
+    addToCartBtn.addEventListener("click", () => {
+      const shape = document.querySelector('input[name="tagShape"]:checked')?.value || "bone";
+      const color = document.getElementById("tagColor").value;
+      const charmAdded = addCharm.checked;
+      const engravingAdded = addEngraving.checked;
+      const rawPrice = priceDisplay.textContent.trim();
+      const price = parseFloat(rawPrice.replace(/[^\d.]/g, ""));
+      const image = productImage?.getAttribute("src") || "pets7a.png";
+
+      let name = `Dog Tag – ${shape}, ${color}`;
+      if (charmAdded) name += " + Charm";
+      if (engravingAdded) {
+        const first = document.getElementById("ownerFirst").value || "";
+        const last = document.getElementById("ownerLast").value || "";
+        const phone = document.getElementById("ownerPhone").value || "";
+        name += ` | Engraving: ${first} ${last} (${phone})`;
+      }
+
+      addToCart({
+        name,
+        product: "dogtag",
+        price,
+        image,
+        category: "pets",
+        charmAdded,
+        engravingAdded
+      });
+
+      // Always ensure preview image shows current selection
+      productImage.src = charmAdded ? "pets7.png" : "pets7a.png";
+    });
+
+    // 🧮 Initial setup
+    updateCartCount();
+    updatePrice();
+  });
+</script>
+</body>
+</html>

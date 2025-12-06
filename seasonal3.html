@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Sip and Scent Bundle</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html" class="active">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="sipandscentbundle" class="product-detail">
+      <h2>Sip and Scent Bundle</h2>
+      <p class="seasonal-intro">A cozy trio to warm your senses and your space.</p>
+
+      <div class="seasonal-item">
+        <img src="seasonal3.jpg" alt="Sip and Scent Bundle" />
+        <h3>Includes mug, coasters, and a candle</h3>
+        <p class="price">$28.00</p>
+
+        <!-- Optional customization -->
+        <label for="mug-style">Choose your mug style:</label>
+        <input type="text" id="mug-style" name="mug-style" placeholder="e.g. Snowflakes, Cozy Quote" />
+
+        <label for="candle-scent">Choose your candle scent:</label>
+        <select id="candle-scent" name="candle-scent">
+          <option value="">Select scent</option>
+          <option value="vanilla">Vanilla</option>
+          <option value="pine">Pine</option>
+          <option value="cinnamon">Cinnamon</option>
+          <option value="lavender">Lavender</option>
+        </select>
+
+        <button class="add-to-cart" data-product="sipandscentbundle">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const mugInput = document.getElementById("mug-style");
+    const scentSelect = document.getElementById("candle-scent");
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      if (cartCount) {
+        cartCount.textContent = totalItems;
+        cartCount.classList.add("updated");
+        setTimeout(() => cartCount.classList.remove("updated"), 300);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.customText === item.customText &&
+        c.customScent === item.customScent
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    updateCartCount();
+
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const productId = button.getAttribute("data-product");
+        const itemContainer = button.closest(".seasonal-item");
+        const name = document.querySelector("h2")?.textContent?.trim() || productId;
+        const priceText = itemContainer?.querySelector(".price")?.textContent?.replace("$", "") || "0";
+        const price = parseFloat(priceText);
+        const image = itemContainer?.querySelector("img")?.getAttribute("src") || "";
+
+        const mugStyle = mugInput?.value?.trim() || "";
+        const candleScent = scentSelect?.value?.trim() || "";
+
+        if (!candleScent) {
+          alert("Please select a candle scent before adding to cart.");
+          return;
+        }
+
+        const fullName = `${name}${mugStyle ? " – Mug: " + mugStyle : ""} – Scent: ${candleScent}`;
+
+        addToCart({
+          name: fullName,
+          price,
+          image,
+          category: "seasonal",
+          customText: mugStyle,
+          customScent: candleScent
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

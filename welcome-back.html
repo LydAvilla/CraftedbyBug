@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Loyalty Rewards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h2 id="greeting"></h2>
+    <div id="rewards"><p>Loading your rewards...</p></div>
+    <div id="stampProgress" class="stamp-progress"></div>
+  </main>
+
+  <script>
+    const email = localStorage.getItem("loyaltyEmail");
+    const firstName = localStorage.getItem("firstName");
+
+    if (!email || !firstName) {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("greeting").textContent = `Welcome back, ${firstName}!`;
+    console.log("Fetching loyalty summary for:", email);
+
+    fetch("http://localhost:3000/api/loyalty-summary", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email })
+    })
+    .then(res => {
+      if (!res.ok) throw new Error("Failed to fetch loyalty summary");
+      return res.json();
+    })
+    .then(data => {
+      if (!data.success) {
+        document.getElementById("rewards").innerHTML = `<p style="color:red;">User not found. Please return to the homepage and try again.</p>`;
+        return;
+      }
+
+      document.getElementById("rewards").innerHTML = `
+        <p>✨ You have <strong>${data.stamps}</strong> stamps.</p>
+        <p>🛍️ Total spent: <strong>$${data.totalSpent}</strong></p>
+        <p>📦 Purchases made: <strong>${data.purchaseCount}</strong></p>
+        <p>🕒 Last purchase: <strong>${data.lastPurchase ? new Date(data.lastPurchase).toLocaleString() : "N/A"}</strong></p>
+      `;
+
+      const stampContainer = document.getElementById("stampProgress");
+      stampContainer.innerHTML = "";
+      const totalStamps = data.stamps || 0;
+      const maxStamps = 10;
+
+      for (let i = 0; i < maxStamps; i++) {
+        const stamp = document.createElement("div");
+        stamp.className = "stamp" + (i < totalStamps ? " active" : "");
+        stamp.textContent = i < totalStamps ? "✓" : "";
+        stamp.title = i < totalStamps ? "Stamp earned!" : "Earn more to unlock";
+        stampContainer.appendChild(stamp);
+      }
+
+      if (totalStamps >= 10) {
+        const rewardNote = document.createElement("p");
+        rewardNote.innerHTML = "🎁 You’ve earned a reward! Redeem your 10 stamps for a special gift.";
+
+        const redeemBtn = document.createElement("button");
+        redeemBtn.textContent = "Redeem Now";
+        redeemBtn.className = "redeem-button";
+        redeemBtn.onclick = () => {
+          alert("Your reward redemption request has been submitted!");
+          // Optional: send to backend or redirect to redemption page
+        };
+
+        stampContainer.appendChild(rewardNote);
+        stampContainer.appendChild(redeemBtn);
+      }
+    })
+    .catch(err => {
+      console.error("Error fetching loyalty summary:", err);
+      document.getElementById("rewards").innerHTML = `<p style="color:red;">Unable to load rewards. Please try again later.</p>`;
+    });
+
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  </script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafted by Bug – Thumbprint Necklace</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="searchIndex.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html" class="active">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section class="jewelry-grid">
+    <div class="jewelry-item">
+      <!-- Product Image -->
+      <img id="productImage" src="jewelry2a.png" alt="Thumbprint Necklace" />
+      <h3>Thumbprint Necklace</h3>
+      <p>Keep a loved one's touch close with this engraved thumbprint pendant — available in Silver, Rose Gold, and Gold.</p>
+
+      <!-- Design Options -->
+      <label>Select a design:</label>
+      <div class="design-options">
+        <label><input type="radio" name="design" value="Silver" checked /> Silver</label>
+        <label><input type="radio" name="design" value="Rose Gold" /> Rose Gold</label>
+        <label><input type="radio" name="design" value="Gold" /> Gold</label>
+      </div>
+
+      <!-- Required Custom Fields -->
+      <div id="customFields" class="custom-fields">
+        <div class="persons-container">
+          <!-- Person 1 -->
+          <div class="person">
+            <label for="name1">Name 1:</label>
+            <input type="text" id="name1" placeholder="Enter first name" required />
+
+            <label for="thumb1">Thumb Print 1:</label>
+            <input type="file" id="thumb1" accept="image/*" required />
+          </div>
+
+          <!-- Person 2 -->
+          <div class="person">
+            <label for="name2">Name 2:</label>
+            <input type="text" id="name2" placeholder="Enter second name" required />
+
+            <label for="thumb2">Thumb Print 2:</label>
+            <input type="file" id="thumb2" accept="image/*" required />
+          </div>
+        </div>
+
+        <!-- Date centered beneath -->
+        <div class="date-container">
+          <label for="date">Date:</label>
+          <input type="text" id="date" placeholder="YYYY" required />
+        </div>
+      </div>
+
+      <!-- Price and Cart -->
+      <p class="price" id="priceDisplay">$38.00</p>
+      <button class="add-to-cart" data-product="thumbprintnecklace">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cartCount = document.getElementById("cart-count");
+    const addToCartBtn = document.querySelector(".add-to-cart");
+    const priceDisplay = document.getElementById("priceDisplay");
+    const productImage = document.getElementById("productImage");
+    const designRadios = document.querySelectorAll('input[name="design"]');
+    const customFields = document.getElementById("customFields");
+
+    // Input fields
+    const name1Input = document.getElementById("name1");
+    const thumb1Input = document.getElementById("thumb1");
+    const name2Input = document.getElementById("name2");
+    const thumb2Input = document.getElementById("thumb2");
+    const dateInput = document.getElementById("date");
+
+    // 🛒 Update cart count
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+      cartCount.classList.add("updated");
+      setTimeout(() => cartCount.classList.remove("updated"), 300);
+    }
+
+    // 🎉 Toast notification
+    function showToast(message) {
+      const toast = document.createElement("div");
+      toast.className = "cart-toast";
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    // ➕ Add to cart
+    function addToCart(item) {
+      const cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const existing = cart.find(c =>
+        c.name === item.name &&
+        c.design === item.design &&
+        c.name1 === item.name1 &&
+        c.name2 === item.name2 &&
+        c.date === item.date
+      );
+      if (existing) {
+        existing.quantity = (existing.quantity || 1) + 1;
+      } else {
+        cart.push({ ...item, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      showToast(`${item.name} added to cart!`);
+    }
+
+    // 🎨 Design switching
+    designRadios.forEach(radio => {
+      radio.addEventListener("change", () => {
+        productImage.src = "jewelry2a.png"; // all options preview same image
+        customFields.style.display = "block"; // always show custom fields
+      });
+    });
+
+    // 🛒 Add to cart click
+    addToCartBtn.addEventListener("click", () => {
+      const product = addToCartBtn.dataset.product;
+      const design = document.querySelector('input[name="design"]:checked')?.value || "Silver";
+      const price = parseFloat(priceDisplay.textContent.replace("$", ""));
+      const image = productImage?.getAttribute("src") || "";
+
+      // Validate required fields
+      if (!name1Input.value.trim() || !thumb1Input.files[0] ||
+          !name2Input.value.trim() || !thumb2Input.files[0] ||
+          !dateInput.value.trim()) {
+        alert("Please fill in Name 1, Thumb Print 1, Name 2, Thumb Print 2, and Date.");
+        return;
+      }
+
+      const name = `Thumbprint Necklace – ${design}`;
+
+      addToCart({
+        name,
+        product,
+        price,
+        image,
+        category: "jewelry",
+        design,
+        name1: name1Input.value.trim(),
+        thumb1: thumb1Input.files[0].name,
+        name2: name2Input.value.trim(),
+        thumb2: thumb2Input.files[0].name,
+        date: dateInput.value.trim()
+      });
+    });
+
+    updateCartCount();
+  });
+</script>
+</body>
+</html>

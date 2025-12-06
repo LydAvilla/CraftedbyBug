@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <p>We’d love to hear from you! Whether you have a question, a cozy suggestion, or just want to say hi, feel free to reach out. If you have thoughts on how we can make the site even more magical, we’re all ears — your feedback helps us grow!</p>
+
+      <form id="contactForm" action="contact-handler.php" method="POST" class="contact-form" novalidate>
+        <input type="text" name="name" placeholder="Your Name" required maxlength="100" />
+        <input type="email" name="email" placeholder="Your Email" required maxlength="100" />
+        <textarea name="message" placeholder="Your Message" rows="5" required maxlength="1000"></textarea>
+
+        <input type="hidden" name="formType" value="contact" />
+        <input type="text" name="honeypot" style="display:none;" tabindex="-1" autocomplete="off" />
+
+        <div id="formError" style="display:none; color:#b00; margin-top:10px;">
+          Fill out form completely before submitting.
+        </div>
+
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+      const errorBox = document.getElementById("formError");
+
+      if (!name || !email || !message) {
+        e.preventDefault();
+        errorBox.style.display = "block";
+        errorBox.textContent = "Fill out form completely before submitting.";
+      } else {
+        errorBox.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
+

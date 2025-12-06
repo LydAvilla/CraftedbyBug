@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – Crafted by Bug</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Quicksand:wght@400;600&display=swap" />
+  <script src="script.js" defer></script>
+
+  <meta http-equiv="Content-Security-Policy"
+        content="
+          default-src 'self';
+          script-src 'self' 'unsafe-inline' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com https://fonts.googleapis.com https://api-bdc.io;
+          style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://*.paypal.com https://*.paypalobjects.com;
+          style-src-elem 'self' https://fonts.googleapis.com https://fonts.gstatic.com;
+          font-src 'self' https://fonts.gstatic.com;
+          frame-src https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com;
+          connect-src 'self' https://www.paypal.com https://*.paypal.com https://*.paypalobjects.com https://api-bdc.io;
+          img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com;
+        ">
+
+<script 
+  src="https://www.paypal.com/sdk/js?client-id=BAAHtidZxpvEmeTevZzFS7lxLmHFlcsgBaY-pOZ9GZzPtxC9Vg2mhEZ_hmuj46pk3O8LybRr-1mc7oUeKE&currency=USD" 
+  data-sdk-integration-source="button-factory">
+</script>
+
+  <style>
+    #checkout label,
+    #checkout input,
+    #checkout select,
+    #checkout button {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 0.5rem auto;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    #checkout input,
+    #checkout select {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    .paypal-wrapper {
+      margin-top: 2rem;
+    }
+
+    .checkout-summary {
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">Crafted by Bug</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="bookish.html">Book-ish</a></li>
+        <li><a href="clothing.html">Clothing</a></li>
+        <li><a href="seasonal.html">Cozy Winter Bundles</a></li>
+        <li><a href="homedecor.html">Home Decor</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="pets.html">Pets</a></li>
+        <li><a href="customize.html">Customize</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+      </ul>
+    </nav>
+    <div class="cart-icon">
+      <a href="cart.html">
+        <img src="cart-icon.png" alt="Cart" />
+        <span id="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+<main>
+  <section id="checkout">
+    <h2>Secure Checkout</h2>
+
+    <!-- 📝 Customer Info -->
+    <form id="checkoutForm">
+      <label for="firstName">First Name:</label>
+      <input type="text" id="firstName" name="firstName" required />
+
+      <label for="lastName">Last Name:</label>
+      <input type="text" id="lastName" name="lastName" required />
+
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required />
+
+      <!-- 📦 Shipping Address -->
+      <label for="street">Street Address:</label>
+      <input type="text" id="street" name="street" placeholder="123 Main St" required />
+
+      <label for="city">City:</label>
+      <input type="text" id="city" name="city" required />
+
+      <label for="state">State:</label>
+      <input type="text" id="state" name="state" required />
+
+      <label for="zip">Zip Code:</label>
+      <input type="text" id="zip" name="zip" required />
+
+      <!-- 🚚 Shipping Method -->
+      <label for="shippingMethod">Shipping Method:</label>
+      <select id="shippingMethod" name="shippingMethod">
+        <option value="standard">Standard</option>
+        <option value="expedited">Expedited</option>
+        <option value="express">Express</option>
+      </select>
+    </form>
+
+    <!-- 📊 Order Summary -->
+    <div class="checkout-summary">
+      <p><strong>Subtotal (before shipping):</strong> $<span id="subtotal">0.00</span></p>
+      <p><strong>Shipping:</strong> $<span id="shipping">0.00</span></p>
+      <p><strong>Grand Total:</strong> $<span id="grandTotal">0.00</span></p>
+      <p><strong>Method:</strong> <span id="shippingMethodLabel">Standard</span></p>
+      <p id="eta"><strong>Estimated Delivery:</strong> N/A</p>
+      <p id="trackingStatus"><strong>Tracking:</strong> Not yet available</p>
+    </div>
+
+    <!-- 💳 PayPal Buttons -->
+    <div class="paypal-wrapper">
+      <div id="paypal-button-container"></div>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo.png" alt="Crafted by Bug logo" />
+  </div>
+
+  <div class="social-links">
+    <a href="https://www.facebook.com/profile.php?viewas=100000686899395&id=61583521676497" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+      <img src="facebook-icon.png" alt="Facebook" class="social-icon" />
+    </a>
+    <a href="https://www.instagram.com/craftedbybug" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+      <img src="instagram-icon.png" alt="Instagram" class="social-icon" />
+    </a>
+  </div>
+
+  <p>© 2025 Crafted by Bug | Made with ❤️ by Lydia</p>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const subtotalDisplay = document.getElementById("subtotal");
+    const shippingDisplay = document.getElementById("shipping");
+    const grandTotalDisplay = document.getElementById("grandTotal");
+    const cartCount = document.getElementById("cart-count");
+    const etaDisplay = document.getElementById("eta");
+    const methodLabel = document.getElementById("shippingMethodLabel");
+    const trackingStatus = document.getElementById("trackingStatus");
+
+    // 🔄 Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // ✅ Calculate subtotal
+    let baseTotal = parseFloat(localStorage.getItem("beforeShipping"));
+    if (!baseTotal || isNaN(baseTotal)) {
+      baseTotal = cart.reduce((sum, item) => sum + (item.price * (item.quantity || 1)), 0);
+    }
+
+    let debounceTimer;
+
+    // 🔄 Update cart count in header
+    function updateCartCount() {
+      const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+      cartCount.textContent = totalItems;
+    }
+
+    // 🔄 Update totals with UPS shipping
+    async function updateTotals() {
+      const street = document.getElementById("street").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const state = document.getElementById("state").value.trim();
+      const zip = document.getElementById("zip").value.trim();
+      const shippingMethod = document.getElementById("shippingMethod").value;
+
+      // ✅ Always show subtotal
+      subtotalDisplay.textContent = baseTotal.toFixed(2);
+      methodLabel.textContent = shippingMethod;
+
+      // Only call UPS if address looks complete
+      if (!street || !city || !state || !/^\d{5}$/.test(zip)) {
+        shippingDisplay.textContent = "0.00";
+        grandTotalDisplay.textContent = baseTotal.toFixed(2);
+        etaDisplay.innerHTML = "<strong>Estimated Delivery:</strong> N/A";
+        updateCartCount();
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/ups-shipping", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ street, city, state, zip, shippingMethod })
+        });
+
+        const result = await response.json();
+        console.log("UPS shipping result:", result); // 🔍 Debug
+
+        const cost = parseFloat(result.cost || "0");
+        const eta = result.eta || "N/A";
+
+        shippingDisplay.textContent = cost.toFixed(2);
+        const grandTotal = baseTotal + cost;
+        grandTotalDisplay.textContent = grandTotal.toFixed(2);
+
+        localStorage.setItem("grandTotal", grandTotal.toFixed(2));
+        localStorage.setItem("shippingETA", eta);
+
+        etaDisplay.innerHTML = `<strong>Estimated Delivery:</strong> ${eta}`;
+
+        updateCartCount();
+      } catch (err) {
+        console.error("❌ UPS API error:", err);
+        shippingDisplay.textContent = "0.00";
+        grandTotalDisplay.textContent = baseTotal.toFixed(2);
+        etaDisplay.innerHTML = "<strong>Estimated Delivery:</strong> N/A";
+        updateCartCount();
+      }
+    }
+
+    // Debounce input events
+    function debounceUpdate() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(updateTotals, 500);
+    }
+
+    // ✅ Watch all address fields (apartment removed)
+    ["street", "city", "state", "zip", "shippingMethod"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", debounceUpdate);
+        el.addEventListener("change", debounceUpdate);
+      }
+    });
+
+    // Initial load
+    updateTotals();
+
+    // 💳 PayPal Buttons
+    paypal.Buttons({
+      createOrder: async (data, actions) => {
+        const grandTotal = localStorage.getItem("grandTotal") || baseTotal.toFixed(2);
+        return actions.order.create({
+          purchase_units: [{
+            amount: { value: grandTotal }
+          }]
+        });
+      },
+      onApprove: async (data, actions) => {
+        const details = await actions.order.capture();
+
+        // Collect checkout form values
+        const firstName = document.getElementById("firstName").value;
+        const lastName = document.getElementById("lastName").value;
+        const email = document.getElementById("email").value;
+        const street = document.getElementById("street").value;
+        const city = document.getElementById("city").value;
+        const state = document.getElementById("state").value;
+        const zip = document.getElementById("zip").value;
+        const shippingMethod = document.getElementById("shippingMethod").value;
+        const deliveryEstimate = localStorage.getItem("shippingETA");
+
+        // Cart from localStorage
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Call backend confirm-order
+        const response = await fetch("/api/confirm-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            email,
+            address: street,
+            city,
+            state,
+            zip,
+            shippingMethod,
+            deliveryEstimate,
+            paypalOrderId: details.id,
+            cart
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          alert(`Order confirmed! Your order ID is ${result.orderId}`);
+          // ✅ Update tracking status
+          trackingStatus.innerHTML = `<strong>Tracking:</strong> ${result.trackingNumber}`;
+        } else {
+          alert("Order confirmation failed. Please contact support.");
+        }
+      },
+      onError: (err) => {
+        console.error("❌ PayPal error:", err);
+        alert("Payment failed. Please try again.");
+      }
+    }).render("#paypal-button-container");
+  });
+</script>
+
+
+</body>
+</html>
